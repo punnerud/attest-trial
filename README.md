@@ -20,3 +20,20 @@ repository. `./verify.sh result.json <workflow commit> punnerud/attest-trial-con
 refuses the one that the same repository forged with a workflow of its own. Without the signer check GitHub's
 tool accepts the forged file too: the attestation only says which workflow produced a file, so the check must
 always name the expected workflow and its commit.
+
+## The real checker, and writing the index
+
+- `.github/workflows/prove.yml` checks a caller's AnTT proofs with the kernel of
+  [punnerud/rattle](https://github.com/punnerud/rattle) at a pinned commit, built in the run with no cache, under a
+  project file that this workflow writes (no axioms, no mounts of the caller's). It attests the result. The
+  contributor repository has three index facts that are accepted and a false one that is refused.
+- `.github/workflows/submit.yml` is the only writer of the index under `docs/`. A result is submitted as the text
+  of an issue; the workflow checks it against GitHub's attestation, with the signer workflows and commits in
+  `trusted.json`, and commits pointer records. A forged result and a changed one are refused.
+- `tools/oidc.py` is what a receiving web service would run on a GitHub Actions OIDC token. `prove.yml` runs it on
+  a live token: accepted, and refused for another audience, another workflow and an untrusted commit. The
+  "changed body" case was refused before the signature check (the changed text was no longer JSON), so a
+  wrong signature on well-formed claims is not tested here.
+
+Limits: the link between a piece of source code and the statement that was proved is not part of this trial; a
+contributor under another owner has not been tried; no web service is deployed.
