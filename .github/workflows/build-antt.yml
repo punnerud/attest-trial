@@ -1,0 +1,41 @@
+# Builds AnTT once from punnerud/rattle at a pinned commit, attests the binary and publishes it as a release
+# asset. prove-fast.yml then pins the binary by its SHA-256, so a proof run does not build for 25 minutes.
+name: build-antt
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+env:
+  ANTT_REPOSITORY: punnerud/rattle
+  ANTT_COMMIT: 0e5f18904007649dcb90840fb1e59928aeec1851
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ANTT_REPOSITORY }}
+          ref: ${{ env.ANTT_COMMIT }}
+          path: rattle
+          persist-credentials: false
+          sparse-checkout: antt
+      - name: Build
+        run: |
+          cd rattle/antt
+          cargo build --release -p antt --target-dir "$RUNNER_TEMP/antt-build" 2> "$RUNNER_TEMP/cargo.log" \
+            || { tail -50 "$RUNNER_TEMP/cargo.log"; exit 1; }
+          cp "$RUNNER_TEMP/antt-build/release/antt" "$GITHUB_WORKSPACE/antt-aarch64-macos"
+          cd "$GITHUB_WORKSPACE" && shasum -a 256 antt-aarch64-macos && rustc --version && sw_vers
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: antt-aarch64-macos
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="antt-${ANTT_COMMIT:0:12}"
+          gh release create "$tag" antt-aarch64-macos --repo "$GITHUB_REPOSITORY" --title "$tag" \
+            --notes "AnTT built from $ANTT_REPOSITORY at $ANTT_COMMIT by build-antt.yml, for aarch64 macOS. Attested."
