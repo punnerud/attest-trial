@@ -1,0 +1,14 @@
+[
+ {
+  "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+  "commit": "1d1ebbc18ba192a733555dcee7326c9eb5e94900",
+  "lines": [
+   22,
+   25
+  ],
+  "path": "samples/funcs.py",
+  "repository": "punnerud/attest-trial",
+  "result_sha256": "d3ee141302dc4fa0c93fc533a7adcc22e79a93ebc2c33b55e7fb7c8e9ab72105",
+  "signer_commit": "9dd8726a927dcd017049827474a0974534cc144f"
+ }
+]

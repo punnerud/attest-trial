@@ -1,0 +1,239 @@
+{
+ "attestation": "https://github.com/punnerud/attest-trial/attestations (subject sha256:d3ee141302dc4fa0c93fc533a7adcc22e79a93ebc2c33b55e7fb7c8e9ab72105)",
+ "commit": "1d1ebbc18ba192a733555dcee7326c9eb5e94900",
+ "kind": "hash",
+ "repository": "punnerud/attest-trial",
+ "result": {
+  "commit": "1d1ebbc18ba192a733555dcee7326c9eb5e94900",
+  "format": 1,
+  "functions": [
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     4,
+     9
+    ],
+    "name": "clamp",
+    "path": "samples/funcs.py",
+    "source_sha256": "88b6062bb77ddba8f4ea200d4565f050781ef7a0e824d355c03c1c3d346595d0",
+    "tree_sha256": "40acc6ab77b417b776b89813ad22a50234e1434d06e7137ac2459b3a5720baab"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     12,
+     13
+    ],
+    "name": "sign",
+    "path": "samples/funcs.py",
+    "source_sha256": "bb0432ec00d35bc02ee86c5ec227b47b46bc58175fceb168eab09d5f69999790",
+    "tree_sha256": "cccc8324d059ec8de4f56e9c6cd0affa78cb2379631580995b400f23025963b2"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     16,
+     19
+    ],
+    "name": "gcd",
+    "path": "samples/funcs.py",
+    "source_sha256": "95aa3d62c6886320fe616b5340d3c411edf9a7d7d7d7ba659516cfd412ed799e",
+    "tree_sha256": "b4a0e596e7f3e563b90859ca422e16d0fdac13c43436a195fa6310224413369e"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     22,
+     25
+    ],
+    "name": "lcm",
+    "path": "samples/funcs.py",
+    "source_sha256": "94eab2c034693a954daa728b7ce6cb7e734af108767b2de94569550fa3b3d5c3",
+    "tree_sha256": "4d8843e76dd70cd081a8fab763ddbb850e445d037fd70e37b7108fe60ff528a1"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     28,
+     29
+    ],
+    "name": "is_even",
+    "path": "samples/funcs.py",
+    "source_sha256": "b2e48e98ff14f8f3e1fc160a636be4f8ebb9939c5f1e48fcc64a005a5313098b",
+    "tree_sha256": "302e204ae8ef28a308082ec4e110932d19924587dad5580ece8043a5b2f2ff63"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     32,
+     37
+    ],
+    "name": "digit_sum",
+    "path": "samples/funcs.py",
+    "source_sha256": "cd74e9a1b53c700501522950d8f998669ba7eabf51dd57c528e64514ff388c92",
+    "tree_sha256": "234466a31d1697f57a0823b728cb0aec570dc2546f6df4eebcd94f03e8621d6e"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     40,
+     46
+    ],
+    "name": "reverse_list",
+    "path": "samples/funcs.py",
+    "source_sha256": "99aa5be5cfee67968a25e2e35c72c8684669c62e23867180f9b13d423546a887",
+    "tree_sha256": "d5444772441894cc4472e7da3fb3eaaa6c4fc6619bfbf917039907ff114df6aa"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     49,
+     54
+    ],
+    "name": "count_true",
+    "path": "samples/funcs.py",
+    "source_sha256": "23845cf986b2de58744bf5ff49df41093dc94aa0f67884c501ba758778c9f70f",
+    "tree_sha256": "352bcd59d75950a08ccaa91325f7bb2eceaf0efb13f60380539f70d39531c484"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     57,
+     60
+    ],
+    "name": "first_or",
+    "path": "samples/funcs.py",
+    "source_sha256": "3f7681f11597ce31090bb49050ade74379425e0bd0322f3a4df691fcca83529f",
+    "tree_sha256": "385fdc59e1a9f4ef34199d33b759e05cee2ffed059ca1e27c686aede678d27fd"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     63,
+     66
+    ],
+    "name": "last_or",
+    "path": "samples/funcs.py",
+    "source_sha256": "efffc75709cffdeeabc9995cf2b0388e80fe9afe1b4b0645ddd642848f511b74",
+    "tree_sha256": "0f16d7e7b0ce9187e4681f099087a2af7c166d68eccd8a3778cbc0deafde2bae"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     69,
+     72
+    ],
+    "name": "mean_floor",
+    "path": "samples/funcs.py",
+    "source_sha256": "82c91b39551c8aac3c99bbaa8db3a578ea15b3978c180f300d87aef88b66ace2",
+    "tree_sha256": "98e7935189548e6d8105768442777d0f0b324605f8adffff78be5f0c6aee9daa"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     75,
+     80
+    ],
+    "name": "max_index",
+    "path": "samples/funcs.py",
+    "source_sha256": "aef22e83bec8f14c83275515dab97488766419328c304cb25b00f5c3e2819d64",
+    "tree_sha256": "84911e0e513a39915e93becc3b71df51039d8d8f867e2091a57bb04d6001549a"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     83,
+     88
+    ],
+    "name": "min_index",
+    "path": "samples/funcs.py",
+    "source_sha256": "386a2b2eec4e0e9e2f024b150d978ab9507a5443fdbd18271242eb6e2bd082bb",
+    "tree_sha256": "6cb5b06e9b460b3deceece1bb637d7b202453ecf6584805d17b5e3a8924b3c08"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     91,
+     96
+    ],
+    "name": "dot",
+    "path": "samples/funcs.py",
+    "source_sha256": "9a818857f9211a5bf02afc86aa4df16c6ece6b04a44dc38a1176082698fd627f",
+    "tree_sha256": "b4f35bf423a6f47f233c70eb9f7b4e61033ea21ad1f0184345467cbe529ef9d4"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     99,
+     104
+    ],
+    "name": "prefix_sums",
+    "path": "samples/funcs.py",
+    "source_sha256": "cdfc9bcbe6e72d12e21a2c87d7dd7c139b83167bffc2b73bd3976faff77d9c0f",
+    "tree_sha256": "0a84bbe0d0e760fe8933bc7130383a8436bdbe97a535eb4229aa1fa55ac09c06"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     107,
+     111
+    ],
+    "name": "is_sorted",
+    "path": "samples/funcs.py",
+    "source_sha256": "87bb9675df50e4ed1a3fcec1ef78b70f2472fb6f7994bc681b2644b12c5d8aca",
+    "tree_sha256": "9099561344b3be985161514dc1c9f95a3f06658159f429a58008e6e51b3f91b1"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     114,
+     118
+    ],
+    "name": "contains",
+    "path": "samples/funcs.py",
+    "source_sha256": "257922d142643d45d7765b1a0af7e19e88949e67c175faaf1e0df6997317a484",
+    "tree_sha256": "87ed6f826678dc2336f62c33201f81ac96b2c7db4e8235dedc551c7f7a435af7"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     121,
+     125
+    ],
+    "name": "index_of",
+    "path": "samples/funcs.py",
+    "source_sha256": "d6eb999e37769c7b9d305eb137fdd4c3b25ff198cc58aa40fcb3fa199b9696d9",
+    "tree_sha256": "cc9ecc3d61f0b31ef1a14edba54e04fe97e3db42c94ba3b5cd66df6c75a3df21"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     128,
+     132
+    ],
+    "name": "repeat_text",
+    "path": "samples/funcs.py",
+    "source_sha256": "dce39a5b64f5182711becf4d3ff3649721bace4ba4774cfc218d27e1c497a572",
+    "tree_sha256": "9a72f0c581deb232708017947e0af5da6a13cd7e346720fab9aea7e9e0a325c0"
+   },
+   {
+    "blob": "2b7e7baefe8ccb25068127cb747ff2233617ae2c",
+    "lines": [
+     135,
+     138
+    ],
+    "name": "safe_div",
+    "path": "samples/funcs.py",
+    "source_sha256": "c87fc64b1c3102815941e1c106294d6c3d2bbd82392c870dba7ee2647287ec51",
+    "tree_sha256": "d87c885fb3cc2a8fcc7e10c2b004ab59ae24baeac2cd1f9fcf9ba44993d45709"
+   }
+  ],
+  "python": "3.12.3",
+  "repository": "punnerud/attest-trial"
+ },
+ "result_sha256": "d3ee141302dc4fa0c93fc533a7adcc22e79a93ebc2c33b55e7fb7c8e9ab72105",
+ "signer": {
+  "commit": "9dd8726a927dcd017049827474a0974534cc144f",
+  "workflow": "punnerud/attest-trial/.github/workflows/validate.yml"
+ }
+}
