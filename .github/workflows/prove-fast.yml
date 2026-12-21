@@ -1,0 +1,154 @@
+# As prove.yml, but AnTT is not built in the run: the binary that build-antt.yml built from the same pinned
+# commit, attested and published is fetched and must have the SHA-256 written below. This file's commit
+# therefore still pins every byte that judges a proof. AnTT's library is still read from the pinned commit.
+name: prove-fast
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder of the caller's repository with src/Lib.antt
+        type: string
+        default: proofs
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+env:
+  ANTT_REPOSITORY: punnerud/rattle
+  ANTT_COMMIT: 0e5f18904007649dcb90840fb1e59928aeec1851
+jobs:
+  prove:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: caller
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ANTT_REPOSITORY }}
+          ref: ${{ env.ANTT_COMMIT }}
+          path: rattle
+          persist-credentials: false
+          sparse-checkout: antt
+      - name: Which commit of this workflow is running
+        id: self
+        run: |
+          python3 -I - <<'PY'
+          import base64, json, os, urllib.request
+          req = urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=self",
+                                       headers={"Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          body = json.load(urllib.request.urlopen(req, timeout=20))["value"].split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("TOOL_COMMIT=" + claims["job_workflow_sha"] + "\n")
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: punnerud/attest-trial
+          ref: ${{ env.TOOL_COMMIT }}
+          path: tool
+          persist-credentials: false
+      - name: Fetch AnTT, pinned by its SHA-256
+        env:
+          ANTT_SHA256: b8a0104ceb098bbb682a0e50330535656ba9333ef18c51477cc5b807b2f42ccb
+          ANTT_URL: https://github.com/punnerud/attest-trial/releases/download/antt-0e5f18904007/antt-aarch64-macos
+        run: |
+          mkdir -p "$RUNNER_TEMP/antt-build/release"
+          curl -fsSL -o "$RUNNER_TEMP/antt-build/release/antt" "$ANTT_URL"
+          echo "$ANTT_SHA256  $RUNNER_TEMP/antt-build/release/antt" | shasum -a 256 -c
+          chmod +x "$RUNNER_TEMP/antt-build/release/antt"
+      - name: Check the proofs
+        env:
+          SRC: ${{ inputs.path }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, re, shutil, subprocess, sys
+          temp, work = os.environ["RUNNER_TEMP"], os.environ["GITHUB_WORKSPACE"]
+          src = os.path.realpath(os.path.join(work, "caller", os.environ["SRC"], "src"))
+          if not src.startswith(os.path.realpath(os.path.join(work, "caller")) + os.sep):
+              sys.exit("the path leaves the repository")
+          project = os.path.join(temp, "project")
+          files = []
+          for folder, dirs, names in os.walk(src):
+              dirs.sort()
+              for name in sorted(names):
+                  full = os.path.join(folder, name)
+                  rel = os.path.relpath(full, src)
+                  if not name.endswith(".antt") or os.path.islink(full):
+                      sys.exit(f"not a plain .antt file: {rel}")
+                  os.makedirs(os.path.dirname(os.path.join(project, "src", rel)), exist_ok=True)
+                  shutil.copyfile(full, os.path.join(project, "src", rel))
+                  files.append({"path": rel, "sha256": hashlib.sha256(open(full, "rb").read()).hexdigest()})
+          lib = os.path.join(work, "rattle", "antt", "lib")
+          with open(os.path.join(project, "antt-project.json"), "w") as f:
+              json.dump({"name": "Submitted", "mounts": {"std": lib, "native": lib + "/native"}, "native-extensions": ["nat"]}, f)
+          antt = os.path.join(temp, "antt-build", "release", "antt")
+          run = subprocess.run([antt, "check", "-j", "2", "--no-cache", "src"], cwd=project, text=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               env={**os.environ, "ANTT_CACHE_DIR": os.path.join(temp, "antt-cache")})
+          print(run.stdout)
+          last = run.stdout.strip().splitlines()[-1] if run.stdout.strip() else ""
+          m = re.search(r"1 library checked together: (\d+) module\(s\), (\d+) declaration\(s\) admitted, (\d+) not", last)
+          per = {}
+          for line in run.stdout.splitlines():
+              k = re.match(r"src/(\S+): (\d+) declaration\(s\) admitted, (\d+) rejected, (\d+) with holes$", line)
+              if k:
+                  per[k[1]] = [int(k[2]), int(k[3]), int(k[4])]
+          ok = (run.returncode == 0 and m is not None and int(m[2]) > 0 and int(m[3]) == 0
+                and set(per) == {x["path"] for x in files} and all(v[1] == 0 and v[2] == 0 for v in per.values()))
+          for x in files:
+              x["admitted"] = per.get(x["path"], [0])[0]
+          result = {"format": "proof-1", "repository": os.environ["REPO"], "commit": os.environ["COMMIT"],
+                    "checker": {"repository": os.environ["ANTT_REPOSITORY"], "commit": os.environ["ANTT_COMMIT"],
+                                "command": "antt check --no-cache", "binary_sha256": "b8a0104ceb098bbb682a0e50330535656ba9333ef18c51477cc5b807b2f42ccb", "native-extensions": ["nat"], "axioms": []},
+                    "accepted": ok, "admitted": int(m[2]) if m else 0, "files": files}
+          with open(os.path.join(work, "result.json"), "w") as f:
+              json.dump(result, f, indent=1, sort_keys=True)
+              f.write("\n")
+          if not ok:
+              sys.exit("REFUSED: not every declaration of every file was admitted")
+          PY
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-result
+          path: result.json
+      - name: Token check (what a receiving service would do)
+        run: |
+          python3 -I - <<'PY'
+          import json, os, sys, urllib.request
+          sys.path.insert(0, os.path.join(os.environ["GITHUB_WORKSPACE"], "tool", "tools"))
+          import oidc
+          def token(audience):
+              req = urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=" + audience,
+                                           headers={"Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+              return json.load(urllib.request.urlopen(req, timeout=20))["value"]
+          wf = "punnerud/attest-trial/.github/workflows/prove-fast.yml"
+          t = token("attest-trial-index")
+          claims = oidc.verify(t, "attest-trial-index", wf, {os.environ["TOOL_COMMIT"]})
+          keep = ("repository", "sha", "ref", "job_workflow_ref", "job_workflow_sha", "runner_environment", "aud", "iss")
+          out = {"claims": {k: claims.get(k) for k in keep}, "refused": {}}
+          head, body, sig = t.split(".")
+          cases = {"changed body": (head + "." + body[:-2] + ("AA" if body[-2:] != "AA" else "BB") + "." + sig, "attest-trial-index", wf, {os.environ["TOOL_COMMIT"]}),
+                   "other audience": (token("somebody-else"), "attest-trial-index", wf, {os.environ["TOOL_COMMIT"]}),
+                   "other workflow": (t, "attest-trial-index", "punnerud/attest-trial/.github/workflows/validate.yml", {os.environ["TOOL_COMMIT"]}),
+                   "untrusted commit": (t, "attest-trial-index", wf, {"0" * 40})}
+          for name, args in cases.items():
+              try:
+                  oidc.verify(*args)
+                  sys.exit("FAULT: accepted: " + name)
+              except oidc.Refused as e:
+                  out["refused"][name] = str(e)
+          json.dump(out, open("oidc-check.json", "w"), indent=1, sort_keys=True)
+          print(json.dumps(out, indent=1, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oidc-check
+          path: oidc-check.json
