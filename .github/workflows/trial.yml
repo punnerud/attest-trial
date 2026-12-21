@@ -1,0 +1,14 @@
+name: trial
+on:
+  workflow_dispatch:
+  push:
+    paths: ["samples/**", ".github/workflows/trial.yml"]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  validate:
+    uses: punnerud/attest-trial/.github/workflows/validate.yml@9dd8726a927dcd017049827474a0974534cc144f
+    with:
+      path: samples
