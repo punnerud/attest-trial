@@ -12,3 +12,11 @@ somebody else wrote and pinned, and anyone can later check the result without ru
   and a wrong signer are refused.
 
 The hashes here are a stand-in for a real validation result. The trial is about the chain of trust only.
+
+## A contributor in another repository
+
+[attest-trial-contributor](https://github.com/punnerud/attest-trial-contributor) calls the workflow from its own
+repository. `./verify.sh result.json <workflow commit> punnerud/attest-trial-contributor` accepts its result and
+refuses the one that the same repository forged with a workflow of its own. Without the signer check GitHub's
+tool accepts the forged file too: the attestation only says which workflow produced a file, so the check must
+always name the expected workflow and its commit.
