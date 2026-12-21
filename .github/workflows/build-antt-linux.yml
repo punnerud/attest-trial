@@ -1,0 +1,41 @@
+# As build-antt.yml, for x86-64 Linux; the binary is added to the same release.
+# Builds AnTT once from punnerud/rattle at a pinned commit, attests the binary and publishes it as a release
+# asset. prove-fast.yml then pins the binary by its SHA-256, so a proof run does not build for 25 minutes.
+name: build-antt-linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+env:
+  ANTT_REPOSITORY: punnerud/rattle
+  ANTT_COMMIT: 0e5f18904007649dcb90840fb1e59928aeec1851
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ANTT_REPOSITORY }}
+          ref: ${{ env.ANTT_COMMIT }}
+          path: rattle
+          persist-credentials: false
+          sparse-checkout: antt
+      - name: Build
+        run: |
+          cd rattle/antt
+          cargo build --release -p antt --target-dir "$RUNNER_TEMP/antt-build" 2> "$RUNNER_TEMP/cargo.log" \
+            || { tail -50 "$RUNNER_TEMP/cargo.log"; exit 1; }
+          cp "$RUNNER_TEMP/antt-build/release/antt" "$GITHUB_WORKSPACE/antt-x86_64-linux"
+          cd "$GITHUB_WORKSPACE" && sha256sum antt-x86_64-linux && rustc --version && uname -a
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: antt-x86_64-linux
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="antt-${ANTT_COMMIT:0:12}"
+          gh release upload "$tag" antt-x86_64-linux --repo "$GITHUB_REPOSITORY"
