@@ -7,5 +7,8 @@
  ],
  "punnerud/attest-trial/.github/workflows/prove-fast.yml": [
   "60e5584ba9b13593d0ecb88034e1a23a8c6c86ea"
+ ],
+ "punnerud/attest-trial/.github/workflows/prove-fast-linux.yml": [
+  "0e3f1397cfd3014f5674cc8a7c0ddd6a57bc48e2"
  ]
 }
