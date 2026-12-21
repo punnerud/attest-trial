@@ -1,0 +1,68 @@
+# Reusable workflow: hashes the functions of the caller's Python files and attests the result.
+#
+# The tool is written inline on purpose. The attestation's certificate names this file and the commit it was
+# read from, so that one commit hash pins every line that ran. A checker needs to trust GitHub's runner and
+# this file at that commit, and nothing in the caller's repository.
+name: validate
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder of the caller's repository to read
+        type: string
+        default: .
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Hash the functions
+        env:
+          ROOT: ${{ inputs.path }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          python3 -I - <<'PY'
+          import ast, hashlib, json, os, sys
+          root, out = os.environ["ROOT"], []
+          for folder, dirs, files in os.walk(root):
+              dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+              for name in sorted(files):
+                  if not name.endswith(".py"):
+                      continue
+                  path = os.path.normpath(os.path.join(folder, name))
+                  data = open(path, "rb").read()
+                  blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+                  try:
+                      tree = ast.parse(data)
+                  except SyntaxError as e:
+                      out.append({"path": path, "blob": blob, "error": f"line {e.lineno}: {e.msg}"})
+                      continue
+                  lines = data.splitlines(keepends=True)
+                  for node in ast.walk(tree):
+                      if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                          text = b"".join(lines[node.lineno - 1:node.end_lineno])
+                          out.append({"path": path, "blob": blob, "name": node.name,
+                                      "lines": [node.lineno, node.end_lineno],
+                                      "source_sha256": hashlib.sha256(text).hexdigest(),
+                                      "tree_sha256": hashlib.sha256(ast.dump(node).encode()).hexdigest()})
+          result = {"format": 1, "repository": os.environ["REPO"], "commit": os.environ["COMMIT"],
+                    "python": sys.version.split()[0], "functions": out}
+          with open("result.json", "w") as f:
+              json.dump(result, f, indent=1, sort_keys=True)
+              f.write("\n")
+          print(len(out), "records")
+          PY
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: result.json
