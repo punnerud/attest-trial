@@ -1,0 +1,36 @@
+# A result is submitted by opening an issue whose text is the result.json. This workflow, and nobody else,
+# writes the index: it checks the text against GitHub's attestation and commits pointer records under docs/.
+name: submit
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+  attestations: read
+concurrency:
+  group: submit
+  cancel-in-progress: false
+jobs:
+  accept:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and record
+        env:
+          BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/accept.py
+      - name: Commit the records and answer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "attest-trial index"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Index: records from issue #$ISSUE"
+            git push -q
+          fi
+          gh issue close "$ISSUE" --comment "$(cat verdict.txt)"
