@@ -1,0 +1,35 @@
+{
+ "attestation": "https://github.com/punnerud/attest-trial-contributor/attestations (subject sha256:a014e55af086312edf57b74ae4f47ac322f4e8d8870157a1ae4ee48d853626f2)",
+ "commit": "a6bc7edb3d0b885c458b7c979e573166967134ac",
+ "kind": "proof",
+ "repository": "punnerud/attest-trial-contributor",
+ "result": {
+  "accepted": true,
+  "admitted": 3,
+  "checker": {
+   "axioms": [],
+   "binary_sha256": "d59249fa326b6a059368dae27e57c65ae501ea872649592bd1c1a76270f39fbd",
+   "command": "antt check --no-cache",
+   "commit": "0e5f18904007649dcb90840fb1e59928aeec1851",
+   "native-extensions": [
+    "nat"
+   ],
+   "repository": "punnerud/rattle"
+  },
+  "commit": "a6bc7edb3d0b885c458b7c979e573166967134ac",
+  "files": [
+   {
+    "admitted": 3,
+    "path": "Lib.antt",
+    "sha256": "7744b70b09ff1ce494e748f722d21e32fd873250adb2151ef5d49466e38f285b"
+   }
+  ],
+  "format": "proof-1",
+  "repository": "punnerud/attest-trial-contributor"
+ },
+ "result_sha256": "a014e55af086312edf57b74ae4f47ac322f4e8d8870157a1ae4ee48d853626f2",
+ "signer": {
+  "commit": "0e3f1397cfd3014f5674cc8a7c0ddd6a57bc48e2",
+  "workflow": "punnerud/attest-trial/.github/workflows/prove-fast-linux.yml"
+ }
+}
