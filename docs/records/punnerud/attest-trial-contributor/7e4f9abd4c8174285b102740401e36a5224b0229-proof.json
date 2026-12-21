@@ -1,0 +1,34 @@
+{
+ "attestation": "https://github.com/punnerud/attest-trial-contributor/attestations (subject sha256:c71fcbe9f7ef22b5ef3e84ed0cc9e5a4b40a286a3743188fee59e58bd8a66cb4)",
+ "commit": "7e4f9abd4c8174285b102740401e36a5224b0229",
+ "kind": "proof",
+ "repository": "punnerud/attest-trial-contributor",
+ "result": {
+  "accepted": true,
+  "admitted": 3,
+  "checker": {
+   "axioms": [],
+   "command": "antt check --no-cache",
+   "commit": "0e5f18904007649dcb90840fb1e59928aeec1851",
+   "native-extensions": [
+    "nat"
+   ],
+   "repository": "punnerud/rattle"
+  },
+  "commit": "7e4f9abd4c8174285b102740401e36a5224b0229",
+  "files": [
+   {
+    "admitted": 3,
+    "path": "Lib.antt",
+    "sha256": "7744b70b09ff1ce494e748f722d21e32fd873250adb2151ef5d49466e38f285b"
+   }
+  ],
+  "format": "proof-1",
+  "repository": "punnerud/attest-trial-contributor"
+ },
+ "result_sha256": "c71fcbe9f7ef22b5ef3e84ed0cc9e5a4b40a286a3743188fee59e58bd8a66cb4",
+ "signer": {
+  "commit": "248609ce5203e02985bc1dbd051708b9abff44d3",
+  "workflow": "punnerud/attest-trial/.github/workflows/prove.yml"
+ }
+}
