@@ -1,0 +1,63 @@
+{
+ "attestation": "https://github.com/punnerud/attest-trial-contributor/attestations (subject sha256:729eaac1b7175c024180da076e605c9bf99dea8afc196139be68004b5ea29631)",
+ "commit": "d0fa3fe663648920a01b2b3a033f66bb95c341c2",
+ "kind": "hash",
+ "repository": "punnerud/attest-trial-contributor",
+ "result": {
+  "commit": "d0fa3fe663648920a01b2b3a033f66bb95c341c2",
+  "format": 1,
+  "functions": [
+   {
+    "blob": "de3dcd3e3e2ba752dea3e64f0b4f0fda902249bc",
+    "lines": [
+     4,
+     12
+    ],
+    "name": "count_words",
+    "path": "src/textutil.py",
+    "source_sha256": "aeda77e55475ccb3d2cf922044c1d1f2b2ad4b07f077e83b65cc6494884d31f9",
+    "tree_sha256": "035e8baf526d7c18bad10c1ae539fa5e5cbece959fdf47a3a429700ea17d60de"
+   },
+   {
+    "blob": "de3dcd3e3e2ba752dea3e64f0b4f0fda902249bc",
+    "lines": [
+     15,
+     21
+    ],
+    "name": "longest_run",
+    "path": "src/textutil.py",
+    "source_sha256": "adb403eb04a6220c0b6b41e23900104e63694150ba0ce9d184bedd1e2beb6ae0",
+    "tree_sha256": "f4ef2e7eec957c3eaa8368aac95076213da8817f49fcb515648a55f0402f1278"
+   },
+   {
+    "blob": "de3dcd3e3e2ba752dea3e64f0b4f0fda902249bc",
+    "lines": [
+     24,
+     27
+    ],
+    "name": "middle",
+    "path": "src/textutil.py",
+    "source_sha256": "c6813923dfa0968f9d7a77ac6e22fd6be2ee90cb4a5d39a22ac9b8d12a2f304c",
+    "tree_sha256": "828f9d4c91fdd2da4c2a5e51fd2333049f446ec8df328e5cac805351a978fb64"
+   },
+   {
+    "blob": "de3dcd3e3e2ba752dea3e64f0b4f0fda902249bc",
+    "lines": [
+     30,
+     33
+    ],
+    "name": "percent",
+    "path": "src/textutil.py",
+    "source_sha256": "64c0456820eaaaf8505c2902f50b25317d03f2a27c7d6ba501febe1643e7ebf0",
+    "tree_sha256": "abfd053f690d70eeeccc38555346b548d0419db0eb32c0dba20188f30fa5b45d"
+   }
+  ],
+  "python": "3.12.3",
+  "repository": "punnerud/attest-trial-contributor"
+ },
+ "result_sha256": "729eaac1b7175c024180da076e605c9bf99dea8afc196139be68004b5ea29631",
+ "signer": {
+  "commit": "9dd8726a927dcd017049827474a0974534cc144f",
+  "workflow": "punnerud/attest-trial/.github/workflows/validate.yml"
+ }
+}

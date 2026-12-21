@@ -1,0 +1,14 @@
+[
+ {
+  "blob": "de3dcd3e3e2ba752dea3e64f0b4f0fda902249bc",
+  "commit": "d0fa3fe663648920a01b2b3a033f66bb95c341c2",
+  "lines": [
+   24,
+   27
+  ],
+  "path": "src/textutil.py",
+  "repository": "punnerud/attest-trial-contributor",
+  "result_sha256": "729eaac1b7175c024180da076e605c9bf99dea8afc196139be68004b5ea29631",
+  "signer_commit": "9dd8726a927dcd017049827474a0974534cc144f"
+ }
+]
